@@ -1,0 +1,95 @@
+@baseUrl = http://127.0.0.1:8000
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc5Mzk3MzUxLCJpYXQiOjE3NzkzOTcwNTEsImp0aSI6ImM2YmY1NzE1Y2E3MzQwMTJiOTcxOGU4MDUzNGIzYmIyIiwidXNlcl9pZCI6IjIifQ.l8KOUnXgVqeV8XPMzI0kFPHOlmVetyGzkvKLRr1umAY
+@refreshToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3OTQ4MzQ1MSwiaWF0IjoxNzc5Mzk3MDUxLCJqdGkiOiIxYzBlOTEwOGU2MGY0YjI4OWNiZDVjMjUxOTMxZGFmNyIsInVzZXJfaWQiOiIyIn0.UM_MUZlS5ECeOhNNqxjb7QgV1DdC2TFAG9suIkO3d2I
+
+### Register User
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+    "username": "kwame",
+    "password": "strongpassword123",
+    "password2": "strongpassword123"
+}
+
+### Register User
+POST {{baseUrl}}/register/
+Content-Type: application/json
+
+{
+    "username": "kofi",
+    "password": "strongpassword12",
+    "password2": "strongpassword12"
+}
+
+
+###
+
+# Login User
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+    "username": "kwame",
+    "password": "strongpassword123"
+}
+
+###
+
+# Login User
+POST {{baseUrl}}/login/
+Content-Type: application/json
+
+{
+    "username": "kofi",
+    "password": "strongpassword12"
+}
+
+###
+
+# Refresh Token
+POST {{baseUrl}}/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "{{refreshToken}}"
+}
+
+###
+
+# Get All Rooms
+GET {{baseUrl}}/rooms/
+Authorization: Bearer {{accessToken}}
+
+###
+
+# Create Room
+POST {{baseUrl}}/rooms/
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "name": "General Chat"
+}
+
+###
+
+# Get Messages For A Room
+GET {{baseUrl}}/rooms/556db1e7-318e-47de-bfae-25b1706930c2/messages/
+Authorization: Bearer {{accessToken}}
+### Example Protected Endpoint
+GET {{baseUrl}}/protected/
+Authorization: Bearer {{accessToken}}
+
+{
+  "type": "reaction",
+  "message_id": "556db1e7-318e-47de-bfae-25b1706930c2",
+  "emoji": "🔥"
+}
+
+
+{
+  "type": "chat_message",
+  "username": "kwame",
+  "message": "Hello everyone, this is Kwame testing the realtime websocket system.",
+}
